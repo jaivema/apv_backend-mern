@@ -12,8 +12,5 @@ const conectarDB = async () => {
     console.log(`error: ${error.message}`);
     process.exit(1);
   }
-  finally {
-    await mongoose.disconnect();
-  }
 }
 export default conectarDB;
