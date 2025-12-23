@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import generarId from "../helpers/generarId.js";
 
 const veterinarioShema = mongoose.Schema({
   nombre: {
@@ -29,6 +30,7 @@ const veterinarioShema = mongoose.Schema({
   },
   token: {
     type: String,
+    default: generarId(),
   },
   confirmado: {
     type: Boolean,
