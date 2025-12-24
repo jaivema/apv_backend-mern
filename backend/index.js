@@ -5,11 +5,11 @@ import veterinarioRoutes from './routes/veterinarioRoutes.js';
 
 const app = express();
 app.use(express.json());
+app.use('/api/veterinarios', veterinarioRoutes);
+
 dotenv.config();
 
 conectarDB();
-
-app.use('/api/veterinarios', veterinarioRoutes);
 
 const PORT = process.env.PORT || 4000;
 

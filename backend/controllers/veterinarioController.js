@@ -24,4 +24,20 @@ const perfil = (req, res) => {
 	res.json({ msg: "Mostrando perfil" });
 };
 
-export { registrar, perfil };
+const perfiles = async (req, res) => {
+  try {
+    const veterinarios = await Veterinario.find();
+    
+    res.json(veterinarios);
+
+  }catch(error) {
+    console.log(error);
+  }
+};
+
+const confirmar = (req, res) => {
+  console.log(req.params.token);
+  res.json({ msg: "Confirmando cuenta" });
+};
+
+export { registrar, perfil, perfiles, confirmar };
