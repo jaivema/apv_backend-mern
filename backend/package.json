@@ -1,14 +1,14 @@
 {
   "name": "apv-backend",
   "version": "1.0.0",
-  "description": "administrador de pacientes de veterinaria fullstack MERN",
-  "homepage": "https://github.com/jaivema/apv_mern#readme",
+  "description": "administrador de pacientes de veterinaria - fullstack MERN",
+  "homepage": "https://github.com/jaivema/apv_backend-mern#readme",
   "bugs": {
-    "url": "https://github.com/jaivema/apv_mern/issues"
+    "url": "https://github.com/jaivema/apv_backend-mern/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jaivema/apv_mern.git"
+    "url": "git+https://github.com/jaivema/apv_backend-mern.git"
   },
   "license": "ISC",
   "author": "JVMarti",
