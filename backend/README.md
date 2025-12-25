@@ -2,4 +2,9 @@
 MongoDB / Express / React / Node.js
 
 ## Dependencias de desarrollo
-nodemon 
+nodemon
+
+## Dependencias de producción
+express
+mongoose
+bcrypt

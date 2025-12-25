@@ -3,9 +3,9 @@ import { registrar, perfil, perfiles, confirmar } from '../controllers/veterinar
 
 const router = express.Router();
 
-router.post('/', registrar);
+router.get('/', perfiles);
+router.post('/registrar', registrar);
 router.get('/perfil', perfil);
-router.get('/perfiles', perfiles);
 router.get('/confirmar/:token', confirmar);
 
 export default router;

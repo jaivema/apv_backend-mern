@@ -1,42 +1,50 @@
 import mongoose from "mongoose";
 import generarId from "../helpers/generarId.js";
+import bcrypt from "bcrypt";
 
-const veterinarioShema = mongoose.Schema({
-  nombre: {
-    type: String,
-    required: true,
-    trim: true,
-  },
-  password: {
-    type: String,
-    required: true,
-  },
-  email: {
-    type: String,
-    required: true,
-    unique: true,
-    trim: true,
-  },
-  telefono: {
-    type: String,
-    default: null,
-    required: false,
-    trim: true,
-  },
-  web: {
-    type: String,
-    default: null,
-    required: false,
-  },
-  token: {
-    type: String,
-    default: generarId(),
-  },
-  confirmado: {
-    type: Boolean,
-    default: false,
-  },
+const veterinarioSchema = mongoose.Schema({
+	nombre: {
+		type: String,
+		required: true,
+		trim: true,
+	},
+	password: {
+		type: String,
+		required: true,
+	},
+	email: {
+		type: String,
+		required: true,
+		unique: true,
+		trim: true,
+	},
+	telefono: {
+		type: String,
+		default: null,
+		required: false,
+		trim: true,
+	},
+	web: {
+		type: String,
+		default: null,
+		required: false,
+	},
+	token: {
+		type: String,
+		default: generarId(),
+	},
+	confirmado: {
+		type: Boolean,
+		default: false,
+	},
 });
 
-const Veterinario = mongoose.model("Veterinario", veterinarioShema);
+veterinarioSchema.pre("save", async function () {
+	if (this.isModified("password")) {
+		const salt = await bcrypt.genSalt(12);
+		this.password = await bcrypt.hash(this.password, salt);
+	}
+});
+
+const Veterinario = mongoose.model("Veterinario", veterinarioSchema);
 export default Veterinario;
