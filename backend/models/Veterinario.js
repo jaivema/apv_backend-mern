@@ -46,5 +46,9 @@ veterinarioSchema.pre("save", async function () {
 	}
 });
 
+veterinarioSchema.methods.comprobarPassword = async function (passwordForm) {
+  return await bcrypt.compare(passwordForm, this.password);
+};
+
 const Veterinario = mongoose.model("Veterinario", veterinarioSchema);
 export default Veterinario;

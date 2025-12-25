@@ -62,4 +62,33 @@ const confirmar = async (req, res) => {
 	}
 };
 
-export { registrar, perfil, perfiles, confirmar };
+const autenticar = async (req, res) => {
+  const { email, password } = req.body;
+  try {
+    const usuario = await Veterinario.findOne({ email });
+    if (!usuario) {
+      const error = new Error("El usuario no existe");
+      return res.status(404).json({ msg: error.message });
+    }
+    if (!usuario.confirmado) {
+      const error = new Error("Tu cuenta no ha sido confirmada");
+      return res.status(403).json({ msg: error.message });
+    }
+    if (await usuario.comprobarPassword(password)) {
+      res.json({ msg: "Autenticado correctamente" });
+    } else {
+      const error = new Error("Password incorrecto");
+      return res.status(403).json({ msg: error.message });
+    }
+  } catch (error) {
+    console.log(error.message);
+  }
+};
+
+export {
+  registrar,
+  perfil,
+  perfiles,
+  confirmar,
+  autenticar
+};
