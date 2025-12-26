@@ -109,8 +109,17 @@ const olvidePassword = async (req, res) => {
     console.log(error);
   }
 };
-const comprobarToken = (req, res) => {
-  console.log("Comprobar token");
+const comprobarToken = async (req, res) => {
+  const token = req.params.token;
+
+  const tokenValido = await Veterinario.findOne({ token });
+  
+  if (tokenValido) {
+    res.json({ msg: "Token válido y el usuario existe" });
+  } else {
+    const error = new Error("Token no válido");
+    return res.status(404).json({ msg: error.message });
+  }
 };
 const nuevoPassword = (req, res) => {
   console.log("Nuevo password");
