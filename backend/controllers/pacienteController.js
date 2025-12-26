@@ -14,8 +14,8 @@ const nuevoPaciente = async (req, res) => {
   }
 };
 const obtenerPacientes = async (req, res) => {
-  console.log(req.veterinario._id);
   console.log("Obteniendo pacientes");
+  console.log(req.veterinario._id);
   try {
     const pacientes = await Paciente
       .find()
@@ -34,27 +34,71 @@ const obtenerPacientes = async (req, res) => {
   }
 };
 const obtenerPaciente = async (req, res) => {
-  console.log("Obteniendo un paciente del veterinario");
-  
   const { id } = req.params;
   const paciente = await Paciente.findById(id);
-  
-  console.log(paciente.id)
-  console.log(paciente.veterinario);
-  console.log(req.veterinario._id);
 
+  if(!paciente) {
+    const error = new Error("Paciente no encontrado");
+    return res.status(404).json({ msg: error.message });
+  }
+  
   if (paciente.veterinario.toString() !== req.veterinario._id.toString()) {
     const error = new Error("Acción no válida");
     return res.status(404).json({ msg: error.message });
   }
-
+  
   res.json(paciente);
 };
 const actualizarPaciente = async (req, res) => {
-  console.log("Actualizando un paciente");
+  const { id } = req.params;
+  const paciente = await Paciente.findById(id);
+
+  if(!paciente) {
+    const error = new Error("Paciente no encontrado");
+    return res.status(404).json({ msg: error.message });
+  }
+  
+  if (paciente.veterinario.toString() !== req.veterinario._id.toString()) {
+    const error = new Error("Acción no válida");
+    return res.status(404).json({ msg: error.message });
+  }
+  
+  paciente.nombre = req.body.nombre || paciente.nombre;
+  paciente.propietario = req.body.propietario || paciente.propietario;
+  paciente.email = req.body.email || paciente.email;
+  paciente.fecha = req.body.fecha || paciente.fecha;
+  paciente.sintomas = req.body.sintomas || paciente.sintomas;
+  
+  try {
+    const pacienteActualizado = await paciente.save();
+    res.json(pacienteActualizado);
+  } catch (error) {
+    console.log(error);
+  }
 };
 const eliminarPaciente = async (req, res) => {
   console.log("Eliminando un paciente");
+  const { id } = req.params;
+  const paciente = await Paciente.findById(id);
+  console.log(paciente);
+
+  if(!paciente) {
+    const error = new Error("Paciente no encontrado");
+    return res.status(404).json({ msg: error.message });
+  }
+  
+  if (paciente.veterinario.toString() !== req.veterinario._id.toString()) {
+    const error = new Error("Acción no válida");
+    return res.status(404).json({ msg: error.message });
+  }
+  
+  try {
+    await paciente.deleteOne();
+    res.json({ msg: "Paciente eliminado" });
+  } catch (error) {
+    console.log(error);
+  }
+
 };
 
 export {

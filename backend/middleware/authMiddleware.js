@@ -14,8 +14,7 @@ const checkAuth = async (req, res, next) => {
       req.veterinario = await Veterinario.findById(decoded.id)
         .select("-password -token -confirmado");
       
-      // console.log(" - >Autenticado");
-      // console.log(req.veterinario);
+      console.log(" - >Autenticado");
 
       return next();
       

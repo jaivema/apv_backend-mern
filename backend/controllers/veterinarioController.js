@@ -21,10 +21,7 @@ const registrar = async (req, res) => {
 };
 
 const perfil = (req, res) => {
-  console.log("Perfil");
   const { veterinario } = req;
-
-  console.log(veterinario);
 	res.json({ msg: "Mostrando perfil", veterinario: veterinario });
 };
 
