@@ -10,7 +10,6 @@ app.use(express.json());
 dotenv.config();
 conectarDB();
 
-
 app.use(corsMiddleware());
 
 app.use('/api/veterinarios', veterinarioRoutes);
