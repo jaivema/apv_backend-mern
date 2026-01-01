@@ -1,8 +1,8 @@
 import cors from 'cors';
 
-const frontendUrl = process.env.FRONTEND_URL;
 const DOMINIOS_ACEPTADOS = [
-  frontendUrl
+  'http://localhost:5173',
+  'http://127.0.0.1:5173'
 ]
 
 const corsMiddleware = ({ acceptedOrigins = DOMINIOS_ACEPTADOS } = {} || []) => cors({
