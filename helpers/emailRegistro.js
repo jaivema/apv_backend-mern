@@ -13,7 +13,7 @@ const emailRegistro = async (datos) => {
   console.log(datos)
   const { email, nombre, token } = datos;
   const infoEmail = await transport.sendMail({
-    from: "veterinarios@apv.com",
+    from: "veterinaria@apv.com",
     to: email,
     subject: "APV - Administrador de Pacientes de Veterinaria",
     text: "Confirma tu cuenta en APV",

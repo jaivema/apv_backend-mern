@@ -1,8 +1,9 @@
 import cors from 'cors';
 
+const frontendUrl = process.env.FRONTEND_URL;
 const DOMINIOS_ACEPTADOS = [
-  process.env.FRONTEND_URL
-];
+  frontendUrl
+]
 
 const corsMiddleware = ({ acceptedOrigins = DOMINIOS_ACEPTADOS } = {} || []) => cors({
   origin: (origin, callback) => {
