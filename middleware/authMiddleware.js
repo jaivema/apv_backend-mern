@@ -3,7 +3,6 @@ import Veterinario from "../models/Veterinario.js";
 
 const checkAuth = async (req, res, next) => {
   let token;
-
 	if (
     req.headers.authorization &&
 		req.headers.authorization.startsWith("Bearer")
@@ -26,7 +25,7 @@ const checkAuth = async (req, res, next) => {
   }
 
   if (!token) {
-    const error = new Error("Token no valido o inexistente");
+    const error = new Error("Token no válido o inexistente");
     res.status(403).json({ msg: error.message });
   }
   next();

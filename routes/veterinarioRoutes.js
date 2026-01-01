@@ -13,7 +13,7 @@ import checkAuth from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-router.post('/registrar', registrar);
+router.post('/registro', registrar);
 router.get('/confirmar/:token', confirmar);
 router.post('/login', autenticar);
 router.post('/olvide-password', olvidePassword);
@@ -21,7 +21,7 @@ router.route('/olvide-password/:token')
   .get(comprobarToken)
   .post(nuevoPassword);
 
-router.get('/', perfiles);
+router.get('/perfiles', perfiles);
 router.get('/perfil', checkAuth, perfil);
 
 export default router;
