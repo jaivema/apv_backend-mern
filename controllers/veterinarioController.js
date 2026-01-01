@@ -48,7 +48,7 @@ const confirmar = async (req, res) => {
 		const confirmarUsuario = await Veterinario.findOne({ token });
 
 		if (!confirmarUsuario) {
-			const error = new Error("Token no valido");
+			const error = new Error("Token no válido");
 			return res.status(404).json({ msg: error.message });
 		}
 
