@@ -189,6 +189,11 @@ const actualizarPerfil = async (req, res) => {
 	}
 };
 
+const actualizarPwd = async (req, res) => {
+	console.log(req.veterinario)
+	console.log(req.body)
+};
+
 export {
 	registrar,
 	perfil,
@@ -199,4 +204,5 @@ export {
 	comprobarToken,
 	nuevoPassword,
 	actualizarPerfil,
+	actualizarPwd
 };
