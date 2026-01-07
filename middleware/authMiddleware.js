@@ -11,22 +11,16 @@ const checkAuth = async (req, res, next) => {
       token = req.headers.authorization.split(" ")[1];
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
       req.veterinario = await Veterinario.findById(decoded.id)
-        .select("-password -token -confirmado");
-      
-      console.log(" - >Autenticado");
-
+        .select("-password -token -confirmado -__v");
       return next();
-      
     } catch (error) {
       const err = new Error("Token no válido");
       return res.status(403).json({ msg: err.message });
     }
-
   }
-
   if (!token) {
     const error = new Error("Token no válido o inexistente");
-    res.status(403).json({ msg: error.message });
+    return res.status(403).json({ msg: error.message });
   }
   next();
 };

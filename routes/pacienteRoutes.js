@@ -11,7 +11,7 @@ import checkAuth from '../middleware/authMiddleware.js';
 const router = express.Router();
 
 router.route('/')
-  .post( checkAuth, nuevoPaciente)
+  .post(checkAuth, nuevoPaciente)
   .get(checkAuth, obtenerPacientes); 
   
 router.route('/:id')

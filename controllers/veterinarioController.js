@@ -11,6 +11,7 @@ const registrar = async (req, res) => {
 
 		if (usuarioDuplicado) {
 			const error = new Error("Usuario ya registrado");
+
 			return res.status(400).json({ msg: error.message });
 		}
 		const veterinario = new Veterinario(req.body);
@@ -30,6 +31,7 @@ const registrar = async (req, res) => {
 
 const perfil = (req, res) => {
 	const { veterinario } = req;
+
 	res.json({ msg: "Mostrando perfil", veterinario: veterinario });
 };
 
@@ -44,12 +46,13 @@ const perfiles = async (req, res) => {
 };
 
 const confirmar = async (req, res) => {
-  try {
-    const { token } = req.params;
+	try {
+		const { token } = req.params;
 		const confirmarUsuario = await Veterinario.findOne({ token });
 
 		if (!confirmarUsuario) {
 			const error = new Error("Token no válido");
+
 			return res.status(404).json({ msg: error.message });
 		}
 
@@ -60,6 +63,7 @@ const confirmar = async (req, res) => {
 
 		if (!validado) {
 			const error = new Error("Hubo un error al confirmar tu cuenta");
+
 			return res.status(404).json({ msg: error.message });
 		}
 
@@ -74,22 +78,25 @@ const confirmar = async (req, res) => {
 };
 
 const autenticar = async (req, res) => {
-  try {
-    const { email, password } = req.body;
+	try {
+		const { email, password } = req.body;
 		const usuario = await Veterinario.findOne({ email });
+
 		if (!usuario) {
 			const error = new Error("El usuario no existe");
+
 			return res.status(404).json({ msg: error.message });
 		}
 		if (!usuario.confirmado) {
 			const error = new Error("Tu cuenta no ha sido confirmada");
+
 			return res.status(403).json({ msg: error.message });
 		}
 		if (await usuario.comprobarPassword(password)) {
-			console.log("Autenticado correctamente", usuario.id);
 			res.json({ token: generarJWT(usuario.id) });
 		} else {
 			const error = new Error("Password incorrecto");
+
 			return res.status(403).json({ msg: error.message });
 		}
 	} catch (error) {
@@ -103,6 +110,7 @@ const olvidePassword = async (req, res) => {
 
 	if (!existeVeterinario) {
 		const error = new Error("El usuario no existe");
+
 		return res.status(400).json({ msg: error.message });
 	}
 	try {
@@ -113,15 +121,15 @@ const olvidePassword = async (req, res) => {
 			email,
 			nombre: existeVeterinario.nombre,
 			token: existeVeterinario.token,
-		})
+		});
 		res.json({ msg: "Hemos enviado un email con las instrucciones" });
 	} catch (error) {
 		console.log(error);
 	}
 };
+
 const comprobarToken = async (req, res) => {
 	const token = req.params.token;
-
 	const tokenValido = await Veterinario.findOne({ token });
 
 	if (tokenValido) {
@@ -131,10 +139,10 @@ const comprobarToken = async (req, res) => {
 		return res.status(404).json({ msg: error.message });
 	}
 };
+
 const nuevoPassword = async (req, res) => {
 	const { token } = req.params;
 	const { password } = req.body;
-
 	const veterinario = await Veterinario.findOne({ token });
 
 	if (!veterinario) {
@@ -151,6 +159,36 @@ const nuevoPassword = async (req, res) => {
 	}
 };
 
+const actualizarPerfil = async (req, res) => {
+	const veterinario = await Veterinario.findById(req.params.id);
+	if (!veterinario) {
+		const error = new Error("Hubo un error");
+		return res.status(400).json({ msg: error.message });
+	}
+	const { email } = req.body;
+	if (veterinario.email !== req.body.email) {
+		const existeEmail = await Veterinario.findOne({ email });
+		if (existeEmail) {
+			const error = new Error("El email ya está en uso");
+			return res.status(400).json({ msg: error.message });
+		}
+	}
+
+	try {
+		const veterinarioActualizado = await Veterinario.findOneAndUpdate(
+			{ _id: req.params.id },
+			req.body,
+			{ new: false }
+		);
+		res.json({
+			msg: "Perfil actualizado correctamente",
+			veterinario: veterinarioActualizado,
+		});
+	} catch (error) {
+		console.log(error);
+	}
+};
+
 export {
 	registrar,
 	perfil,
@@ -160,4 +198,5 @@ export {
 	olvidePassword,
 	comprobarToken,
 	nuevoPassword,
+	actualizarPerfil,
 };
