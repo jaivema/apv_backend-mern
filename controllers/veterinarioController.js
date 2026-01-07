@@ -190,8 +190,22 @@ const actualizarPerfil = async (req, res) => {
 };
 
 const actualizarPwd = async (req, res) => {
-	console.log(req.veterinario)
-	console.log(req.body)
+	const { _id } = req.veterinario;
+	const { pwd_actual, pwd_nuevo } = req.body;
+
+	const veterinario = await Veterinario.findById(_id);
+	if (!veterinario) {
+		const error = new Error("Hubo un error");
+		return res.status(400).json({ msg: error.message });
+	}
+	if (await veterinario.comprobarPassword(pwd_actual)) {
+		veterinario.password = pwd_nuevo;
+		await veterinario.save();
+		res.json({ msg: "Actualizado correctamente" });
+	} else {
+		const error = new Error("La palabra clave actual es incorrecta");
+		return res.status(400).json({ msg: error.message });
+	}
 };
 
 export {
@@ -204,5 +218,5 @@ export {
 	comprobarToken,
 	nuevoPassword,
 	actualizarPerfil,
-	actualizarPwd
+	actualizarPwd,
 };
